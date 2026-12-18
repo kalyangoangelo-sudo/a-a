@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Architecture Report — Artfield Institute of Design</title>
+<style>
+  /* =============================================
+     RESET & BASE
+  ============================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #00a89e;
+    --teal-dark: #007f77;
+    --teal-light: #e0f5f4;
+    --text: #1a1a1a;
+    --text-muted: #555;
+    --grey-light: #f8f8f8;
+    --grey-border: #e0e0e0;
+    --green-bg: #e8f5e9;
+    --green-text: #2e7d32;
+    --red-bg: #ffebee;
+    --red-text: #c62828;
+    --amber-bg: #fff8e1;
+    --amber-text: #e65100;
+    --font: 'Segoe UI', Arial, Helvetica, sans-serif;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background: #fff;
+    line-height: 1.6;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  /* =============================================
+     TYPOGRAPHY
+  ============================================= */
+  h1, h2, h3, h4, h5 { font-weight: 700; line-height: 1.25; }
+
+  h2 {
+    font-size: 1.55rem;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-top: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  h4 {
+    font-size: 1rem;
+    color: var(--teal-dark);
+    margin-top: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  p { margin-bottom: 0.9rem; }
+
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* =============================================
+     COVER PAGE
+  ============================================= */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    margin: 0 -24px;
+  }
+
+  .cover-header {
+    background: var(--teal);
+    padding: 64px 48px 56px;
+    flex: 0 0 auto;
+  }
+
+  .cover-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+
+  .cover-logo-mark {
+    width: 52px;
+    height: 52px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cover-logo-mark svg { fill: white; }
+
+  .cover-logo-text {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    opacity: 0.95;
+  }
+
+  .cover-header h1 {
+    font-size: 2.9rem;
+    color: white;
+    letter-spacing: -0.01em;
+    max-width: 640px;
+    line-height: 1.15;
+  }
+
+  .cover-header .cover-subtitle {
+    color: rgba(255,255,255,0.88);
+    font-size: 1.15rem;
+    margin-top: 16px;
+    max-width: 580px;
+    font-weight: 400;
+  }
+
+  .cover-body {
+    background: white;
+    padding: 48px 48px 56px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 4px solid var(--teal);
+    border-right: 4px solid var(--teal);
+    border-bottom: 4px solid var(--teal);
+    margin: 0;
+  }
+
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 48px;
+    margin-bottom: 40px;
+  }
+
+  .cover-meta-item label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-item .value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .cover-scope {
+    border-top: 2px solid var(--grey-border);
+    padding-top: 32px;
+  }
+
+  .cover-scope h3 {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    margin-top: 0;
+  }
+
+  .cover-schools {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .cover-school-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-light);
+    border: 1px solid var(--teal);
+    border-radius: 24px;
+    padding: 7px 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--teal-dark);
+  }
+
+  .cover-school-tag.client {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+  }
+
+  .cover-confidential {
+    margin-top: 48px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* =============================================
+     TABLE OF CONTENTS
+  ============================================= */
+  .toc {
+    background: var(--grey-light);
+    border: 1px solid var(--grey-border);
+    border-left: 4px solid var(--teal);
+    padding: 36px 40px;
+    margin: 48px 0;
+    page-break-after: always;
+  }
+
+  .toc h2 {
+    font-size: 1.3rem;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  .toc ol {
+    list-style: none;
+    padding: 0;
+  }
+
+  .toc > ol > li {
+    margin-bottom: 10px;
+  }
+
+  .toc > ol > li > a {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--teal-dark);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .toc > ol > li > a:hover { color: var(--teal); }
+
+  .toc > ol > li > ol {
+    list-style: none;
+    padding: 0;
+    margin-top: 6px;
+    margin-left: 24px;
+  }
+
+  .toc > ol > li > ol > li {
+    margin-bottom: 4px;
+  }
+
+  .toc > ol > li > ol > li > a {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .toc > ol > li > ol > li > a:hover { color: var(--teal); }
+
+  .toc-num {
+    display: inline-block;
+    min-width: 28px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  /* =============================================
+     SECTION WRAPPER
+  ============================================= */
+  .report-section {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 2px solid var(--teal);
+    page-break-before: always;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .section-num {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .section-title-block h2 {
+    margin: 0 0 4px;
+  }
+
+  .section-title-block .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* =============================================
+     SUBSECTION
+  ============================================= */
+  .subsection {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--grey-border);
+  }
+
+  .subsection h3 {
+    font-size: 1.1rem;
+    color: var(--teal-dark);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .subsection h3 .sub-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  /* =============================================
+     IA TREE
+  ============================================= */
+  .ia-tree {
+    background: #fafafa;
+    border: 1px solid var(--grey-border);
+    border-left: 3px solid var(--teal);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-size: 0.88rem;
+  }
+
+  .ia-tree ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ia-tree > ul > li {
+    margin-bottom: 10px;
+  }
+
+  .ia-tree li {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .ia-tree li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 12px;
+    height: 1px;
+    background: var(--grey-border);
+  }
+
+  .ia-tree li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--grey-border);
+  }
+
+  .ia-tree li:last-child::after { height: 10px; }
+
+  .ia-tree > ul > li::before,
+  .ia-tree > ul > li::after { display: none; }
+
+  .ia-root {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .ia-node {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 0.82rem;
+    margin: 2px 0;
+  }
+
+  .ia-leaf {
+    display: inline-block;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    padding: 2px 0;
+  }
+
+  .ia-tree ul ul {
+    padding-left: 20px;
+    margin-top: 4px;
+  }
+
+  /* =============================================
+     NAV BAR DISPLAY
+  ============================================= */
+  .nav-display {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: #1a1a1a;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin: 16px 0;
+  }
+
+  .nav-logo {
+    background: var(--teal);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-right: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-item {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.82rem;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  .nav-cta {
+    margin-left: auto;
+    background: var(--teal);
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .nav-separator { color: rgba(255,255,255,0.3); font-size: 0.75rem; }
+
+  /* =============================================
+     HERO DISPLAY
+  ============================================= */
+  .hero-display {
+    background: linear-gradient(135deg, #1a2a2a 0%, #0d1f1e 100%);
+    border-radius: 8px;
+    padding: 32px;
+    margin: 16px 0;
+    color: white;
+    font-size: 0.88rem;
+  }
+
+  .hero-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .hero-row:last-child { border-bottom: none; }
+
+  .hero-row-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    min-width: 90px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-right: 4px;
+  }
+
+  .hero-heading { font-size: 1.1rem; font-weight: 700; }
+
+  .hero-sub { color: rgba(255,255,255,0.7); font-size: 0.85rem; }
+
+  .hero-cta-primary {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 18px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+
+  .hero-cta-secondary {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    font-size: 0.8rem;
+    padding: 7px 18px;
+    border-radius: 4px;
+  }
+
+  .hero-urgency {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,168,0,0.15);
+    border: 1px solid rgba(255,168,0,0.4);
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-size: 0.78rem;
+    color: #ffd54f;
+    font-weight: 600;
+  }
+
+  .hero-urgency::before { content: '●'; color: #ffa000; font-size: 0.5rem; }
+
+  /* =============================================
+     ELEMENT LIST
+  ============================================= */
+  .element-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+
+  .element-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--grey-border);
+    font-size: 0.9rem;
+  }
+
+  .element-list li:last-child { border-bottom: none; }
+
+  .el-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .el-num.unique {
+    background: #7b1fa2;
+  }
+
+  .el-content { flex: 1; }
+
+  .el-title { font-weight: 600; }
+
+  .el-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+  .el-unique-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #f3e5f5;
+    color: #7b1fa2;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+  }
+
+  /* =============================================
+     TABLES
+  ============================================= */
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 600px;
+  }
+
+  th {
+    background: var(--teal);
+    color: white;
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  th:first-child { border-radius: 4px 0 0 0; }
+  th:last-child { border-radius: 0 4px 0 0; }
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--grey-border);
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: var(--grey-light); }
+  tr:hover td { background: var(--teal-light); }
+
+  .cell-green { background: var(--green-bg) !important; color: var(--green-text); font-weight: 600; }
+  .cell-red { background: var(--red-bg) !important; color: var(--red-text); font-weight: 600; }
+  .cell-amber { background: var(--amber-bg) !important; color: var(--amber-text); font-weight: 600; }
+  .cell-feature { font-weight: 600; color: var(--text); }
+
+  /* Comparison table specific */
+  .comp-table th:nth-child(5) { background: var(--teal-dark); }
+
+  /* Priority table */
+  .priority-table td:first-child {
+    font-weight: 700;
+    color: var(--teal);
+    text-align: center;
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+
+  .effort-high { color: var(--red-text); font-weight: 700; }
+  .effort-medium { color: var(--amber-text); font-weight: 700; }
+  .effort-low { color: var(--green-text); font-weight: 700; }
+  .effort-ongoing { color: #1565c0; font-weight: 700; }
+
+  /* Strengths/weaknesses table */
+  .sw-table td:first-child { font-weight: 600; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .strength-cell { color: var(--green-text); }
+  .weakness-cell { color: var(--red-text); }
+
+  /* =============================================
+     ISSUES LIST
+  ============================================= */
+  .issues-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+
+  .issues-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: #fff9f9;
+    border-left: 3px solid #ef5350;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.9rem;
+  }
+
+  .issue-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    background: #ef5350;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .issue-title { font-weight: 700; margin-bottom: 2px; }
+  .issue-detail { font-size: 0.82rem; color: var(--text-muted); font-family: 'Courier New', monospace; }
+
+  /* =============================================
+     IA RECOMMENDED TREE (Artfield)
+  ============================================= */
+  .ia-recommended {
+    background: #f0fbfa;
+    border: 1px solid var(--teal);
+    border-left: 4px solid var(--teal);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin: 16px 0;
+    font-size: 0.88rem;
+  }
+
+  .ia-recommended > ul { list-style: none; padding: 0; }
+  .ia-recommended ul ul { list-style: none; padding-left: 24px; margin-top: 2px; }
+  .ia-recommended ul ul ul { padding-left: 24px; }
+
+  .ia-recommended li {
+    padding: 2px 0;
+    position: relative;
+  }
+
+  .ia-rec-root {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+
+  .ia-rec-l1 {
+    display: inline-block;
+    background: var(--teal-dark);
+    color: white;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 3px;
+    font-size: 0.82rem;
+    margin: 2px 0;
+  }
+
+  .ia-rec-l2 {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-size: 0.82rem;
+    margin: 2px 0;
+  }
+
+  .ia-rec-l3 {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    padding: 1px 0;
+  }
+
+  .ia-rec-note {
+    font-size: 0.75rem;
+    color: var(--teal-dark);
+    font-style: italic;
+    margin-left: 6px;
+  }
+
+  .ia-rec-line {
+    color: var(--teal);
+    margin-right: 6px;
+    opacity: 0.4;
+  }
+
+  /* =============================================
+     DROPDOWN DISPLAY
+  ============================================= */
+  .dropdown-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .dropdown-card {
+    background: var(--grey-light);
+    border: 1px solid var(--grey-border);
+    border-top: 3px solid var(--teal);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+
+  .dropdown-card h4 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--teal-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 10px;
+  }
+
+  .dropdown-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .dropdown-card li {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 3px 0;
+    border-bottom: 1px solid var(--grey-border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dropdown-card li:last-child { border-bottom: none; }
+  .dropdown-card li::before { content: '→'; color: var(--teal); font-size: 0.7rem; }
+
+  /* =============================================
+     HOMEPAGE SECTION FLOW
+  ============================================= */
+  .flow-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+    counter-reset: flow;
+  }
+
+  .flow-list li {
+    counter-increment: flow;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--grey-border);
+    font-size: 0.9rem;
+  }
+
+  .flow-list li:last-child { border-bottom: none; }
+
+  .flow-list li::before {
+    content: counter(flow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* =============================================
+     COMPETITIVE ADVANTAGE BOX
+  ============================================= */
+  .advantage-box {
+    background: linear-gradient(135deg, var(--teal-light) 0%, #e0f7fa 100%);
+    border: 1px solid var(--teal);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+
+  .advantage-box h4 {
+    color: var(--teal-dark);
+    font-size: 1rem;
+    margin: 0 0 16px;
+  }
+
+  .advantage-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .advantage-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0,168,158,0.2);
+    font-size: 0.88rem;
+  }
+
+  .advantage-list li:last-child { border-bottom: none; }
+
+  .adv-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* =============================================
+     CALL-OUT BOXES
+  ============================================= */
+  .callout {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin: 20px 0;
+    font-size: 0.9rem;
+  }
+
+  .callout.info { background: var(--teal-light); border-left: 4px solid var(--teal); }
+  .callout.warning { background: var(--amber-bg); border-left: 4px solid #ff8f00; }
+  .callout.success { background: var(--green-bg); border-left: 4px solid #388e3c; }
+
+  .callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* =============================================
+     FOOTER
+  ============================================= */
+  .report-footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 2px solid var(--teal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .report-footer-brand {
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  /* =============================================
+     PRINT STYLES
+  ============================================= */
+  @media print {
+    body { max-width: none; padding: 0 20px; font-size: 10pt; }
+
+    .cover { page-break-after: always; min-height: auto; }
+    .cover-header { padding: 40px 32px 36px; }
+    .cover-header h1 { font-size: 22pt; }
+    .cover-body { padding: 32px 32px 40px; }
+
+    .toc { page-break-after: always; }
+
+    .report-section { page-break-before: always; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .nav-display, .hero-display {
+      border: 1px solid #ccc;
+    }
+
+    .nav-display { background: #333; }
+    .hero-display { background: #333; }
+
+    table { font-size: 8pt; }
+    th { font-size: 8pt; }
+    td { font-size: 8pt; padding: 6px 10px; }
+
+    .ia-tree, .ia-recommended { font-size: 8pt; }
+
+    h2 { font-size: 14pt; }
+    h3 { font-size: 11pt; }
+    h4 { font-size: 10pt; }
+
+    .cover-schools { flex-direction: column; gap: 8px; }
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 0 12px 40px; }
+    .cover-header { padding: 36px 20px 32px; }
+    .cover-header h1 { font-size: 1.8rem; }
+    .cover-body { padding: 24px 20px 32px; }
+    .cover-meta-grid { grid-template-columns: 1fr; gap: 16px; }
+    .dropdown-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     COVER PAGE
+============================================================ -->
+<div class="cover" id="top">
+  <div class="cover-header">
+    <div class="cover-logo-area">
+      <div class="cover-logo-mark">
+        <svg viewBox="0 0 32 32" width="28" height="28"><path d="M6 6h8v8H6zm12 0h8v8h-8zM6 18h8v8H6zm12 0h8v8h-8z" opacity="0.9"/></svg>
+      </div>
+      <span class="cover-logo-text">ARTFIELD INSTITUTE OF DESIGN</span>
+    </div>
+
+    <h1>Website Architecture Report</h1>
+    <p class="cover-subtitle">Comparative Analysis &amp; Strategic Recommendation for Artfield Institute of Design</p>
+  </div>
+
+  <div class="cover-body">
+    <div>
+      <div class="cover-meta-grid">
+        <div class="cover-meta-item">
+          <label>Prepared for</label>
+          <div class="value">Artfield Institute of Design</div>
+        </div>
+        <div class="cover-meta-item">
+          <label>Report Date</label>
+          <div class="value">December 2026</div>
+        </div>
+        <div class="cover-meta-item">
+          <label>Report Type</label>
+          <div class="value">IA Benchmark &amp; Strategic Architecture</div>
+        </div>
+        <div class="cover-meta-item">
+          <label>Market Context</label>
+          <div class="value">East Africa — Uganda</div>
+        </div>
+      </div>
+
+      <div class="cover-scope">
+        <h3>Schools Covered in This Report</h3>
+        <div class="cover-schools">
+          <span class="cover-school-tag">3dsense Media School · Singapore</span>
+          <span class="cover-school-tag">ARTFX · France</span>
+          <span class="cover-school-tag client">★ Artfield Institute of Design · Uganda</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-confidential">
+      CONFIDENTIAL — Prepared for internal strategic planning. All third-party website analysis is based on publicly available information.
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     TABLE OF CONTENTS
+============================================================ -->
+<nav class="toc" id="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li>
+      <a href="#exec-summary"><span class="toc-num">1</span> Executive Summary</a>
+    </li>
+    <li>
+      <a href="#s2"><span class="toc-num">2</span> Benchmark School 1: 3dsense Media School</a>
+      <ol>
+        <li><a href="#s2-1">2.1 Information Architecture</a></li>
+        <li><a href="#s2-2">2.2 Navigation Bar</a></li>
+        <li><a href="#s2-3">2.3 Hero Section</a></li>
+        <li><a href="#s2-4">2.4 Programme Pages — 11 Elements</a></li>
+        <li><a href="#s2-5">2.5 Social Proof &amp; Credibility</a></li>
+        <li><a href="#s2-6">2.6 Strengths &amp; Weaknesses</a></li>
+      </ol>
+    </li>
+    <li>
+      <a href="#s3"><span class="toc-num">3</span> Benchmark School 2: ARTFX</a>
+      <ol>
+        <li><a href="#s3-1">3.1 Information Architecture</a></li>
+        <li><a href="#s3-2">3.2 Navigation Bar</a></li>
+        <li><a href="#s3-3">3.3 Hero Section</a></li>
+        <li><a href="#s3-4">3.4 Programme Pages — 10 Elements</a></li>
+        <li><a href="#s3-5">3.5 Social Proof &amp; Credibility</a></li>
+        <li><a href="#s3-6">3.6 Strengths &amp; Weaknesses</a></li>
+      </ol>
+    </li>
+    <li>
+      <a href="#s4"><span class="toc-num">4</span> Artfield Current State Audit</a>
+      <ol>
+        <li><a href="#s4-1">4.1 Current Information Architecture</a></li>
+        <li><a href="#s4-2">4.2 Current Navigation Bar</a></li>
+        <li><a href="#s4-3">4.3 Hero Section — Current State</a></li>
+        <li><a href="#s4-4">4.4 Programme Pages — Current State</a></li>
+        <li><a href="#s4-5">4.5 Social Proof — Current State</a></li>
+        <li><a href="#s4-6">4.6 Issues Identified</a></li>
+      </ol>
+    </li>
+    <li>
+      <a href="#s5"><span class="toc-num">5</span> Comparative Analysis Table</a>
+    </li>
+    <li>
+      <a href="#s6"><span class="toc-num">6</span> Recommended Architecture for Artfield</a>
+      <ol>
+        <li><a href="#s6-1">6.1 Navigation Bar</a></li>
+        <li><a href="#s6-2">6.2 Recommended Information Architecture</a></li>
+        <li><a href="#s6-3">6.3 Hero Section Flow</a></li>
+        <li><a href="#s6-4">6.4 Programme Page Flow — 12 Elements</a></li>
+        <li><a href="#s6-5">6.5 Social Proof &amp; Credibility Architecture</a></li>
+      </ol>
+    </li>
+    <li>
+      <a href="#s7"><span class="toc-num">7</span> Implementation Priority Order</a>
+    </li>
+  </ol>
+</nav>
+
+
+<!-- ============================================================
+     SECTION 1 — EXECUTIVE SUMMARY
+============================================================ -->
+<section class="report-section" id="exec-summary">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title-block">
+      <span class="section-label">Section One</span>
+      <h2>Executive Summary</h2>
+    </div>
+  </div>
+
+  <p>This report benchmarks the websites of <strong>3dsense Media School</strong> (Singapore) and <strong>ARTFX</strong> (France) against the current <strong>Artfield Institute of Design</strong> website, with the goal of producing a concrete architecture recommendation. Both benchmark schools represent global best practice in creative institution web architecture: 3dsense for its complete programme pages, sticky navigation, and employment statistics; ARTFX for its alumni film credibility strip, transparent fees, and detailed campus pages. This analysis examines Information Architecture, navigation structure, hero sections, programme page construction, and social proof strategies across all three sites — then translates those findings into a recommended architecture designed to make Artfield the leading creative institution website in East Africa.</p>
+
+  <p>The audit of Artfield's current site reveals structural problems that actively suppress conversion and trust. The site carries <strong>9 orphaned pages</strong> that are unreachable from the navigation, <strong>12 duplicate pages</strong> splitting the same programme across multiple URLs, a <strong>Courses page</strong> that shows only an introductory paragraph with no programme listings, and <strong>no Admissions section</strong> anywhere in the navigation. The homepage shows blog post titles where a hero section should be — there is no visual introduction to the institution, no intake date, no fees, no named faculty, and no mention of TVET accreditation despite the school holding NCE, DIT, and UBTEB credentials. Programme pages contain a single description paragraph where both benchmarks provide 10–11 structured elements. These are not minor gaps; they are the primary reasons a prospective student visiting the site would leave without applying.</p>
+
+  <p>The recommended architecture restructures the navigation to <strong>8 top-level items</strong> with four dropdown menus, builds a hero section anchored by TVET accreditation badges as the primary trust signal for the East African market, and defines a <strong>12-element programme page template</strong> that exceeds both benchmarks. Two unique elements not found on either benchmark site — a per-programme accreditation block and a per-programme FAQ accordion — are specifically chosen because they address the information needs of Ugandan students and families: government recognition and answers to common questions about qualifications, fees, and career outcomes. Local employer names (NBS TV, Next Media, StarTimes, Vision Group) and local award recognition (Young Silverback Awards) replace international studio name-drops that carry less weight in the East African market. The full implementation priority order is set out in Section 7.</p>
+</section>
+
+
+<!-- ============================================================
+     SECTION 2 — 3DSENSE
+============================================================ -->
+<section class="report-section" id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title-block">
+      <span class="section-label">Section Two · Benchmark School 1</span>
+      <h2>3dsense Media School</h2>
+    </div>
+  </div>
+  <p style="color:var(--text-muted); font-size:0.9rem;">Source: <a href="https://3dsense.edu.sg" target="_blank">3dsense.edu.sg</a> — Singapore's leading digital media arts school, ranked in The Rookies Top Schools globally.</p>
+
+  <!-- 2.1 IA -->
+  <div class="subsection" id="s2-1">
+    <h3><span class="sub-num">2.1</span> Information Architecture</h3>
+    <p>3dsense uses a flat, two-level hierarchy. Every top-level nav item either opens a full page or a focused dropdown — there is no content buried three levels deep. The structure prioritises programmes and admissions at the front, with supporting content (About, Campus, Alumni) behind.</p>
+    <div class="ia-tree">
+      <ul>
+        <li>
+          <span class="ia-root">HOME</span>
+          <ul>
+            <li>
+              <span class="ia-node">PROGRAMS</span>
+              <ul>
+                <li><span class="ia-leaf">3D Animation VFX</span></li>
+                <li><span class="ia-leaf">Game Art</span></li>
+                <li><span class="ia-leaf">Motion &amp; Graphic Design</span></li>
+                <li><span class="ia-leaf">Concept Art</span></li>
+                <li><span class="ia-leaf">Art &amp; Design Foundation</span></li>
+                <li><span class="ia-leaf">Specialist Diploma</span></li>
+                <li><span class="ia-leaf">Degree Pathways</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-node">ADMISSIONS</span>
+              <ul>
+                <li><span class="ia-leaf">How to Apply</span></li>
+                <li><span class="ia-leaf">Fees &amp; Subsidies</span></li>
+                <li><span class="ia-leaf">International Students</span></li>
+                <li><span class="ia-leaf">Immersive Artist Residency</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-node">ABOUT</span>
+              <ul>
+                <li><span class="ia-leaf">About Overview</span></li>
+                <li><span class="ia-leaf">Lecturers (13 named staff)</span></li>
+                <li><span class="ia-leaf">Leadership</span></li>
+                <li><span class="ia-leaf">Principal's Message</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-node">CAMPUS</span>
+              <ul>
+                <li><span class="ia-leaf">Studios · Student Clubs · Directions · Book a Tour</span></li>
+              </ul>
+            </li>
+            <li><span class="ia-node">ALUMNI</span></li>
+            <li><span class="ia-node">GALLERY</span></li>
+            <li>
+              <span class="ia-node">EVENTS</span>
+              <ul>
+                <li><span class="ia-leaf">Open House</span></li>
+                <li><span class="ia-leaf">Bootcamps</span></li>
+                <li><span class="ia-leaf">Portfolio Nights</span></li>
+                <li><span class="ia-leaf">Workshops</span></li>
+              </ul>
+            </li>
+            <li><span class="ia-node">BLOG</span> <span class="ia-leaf">(80+ articles)</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2.2 Nav -->
+  <div class="subsection" id="s2-2">
+    <h3><span class="sub-num">2.2</span> Navigation Bar Structure &amp; Behaviour</h3>
+    <p>The navigation is sticky — it follows the user on scroll and always shows the Apply CTA. Nine items in the main bar; the CTA is visually separated and colour-highlighted. On mobile it collapses to a hamburger with the Apply CTA remaining full-width at the bottom of the mobile menu.</p>
+    <div class="nav-display">
+      <span class="nav-logo">3dsense</span>
+      <span class="nav-item">Programs</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Admissions</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">About</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Campus</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Alumni</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Gallery</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Events</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Blog</span>
+      <span class="nav-cta">Apply Now →</span>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-muted);">Behaviour: sticky on scroll · 9 navigation items · Apply Now always visible · mobile hamburger with full-width CTA at bottom</p>
+  </div>
+
+  <!-- 2.3 Hero -->
+  <div class="subsection" id="s2-3">
+    <h3><span class="sub-num">2.3</span> Hero Section Layout &amp; Hierarchy</h3>
+    <div class="hero-display">
+      <div class="hero-row">
+        <span class="hero-row-label">Row 1 Trust</span>
+        <span class="hero-badge">#1 The Rookies</span>
+        <span class="hero-badge">Top School 2024</span>
+      </div>
+      <div class="hero-row">
+        <span class="hero-row-label">Row 2 Headline</span>
+        <span class="hero-heading">3dsense Media School · Where Artists Become Industry Professionals</span>
+      </div>
+      <div class="hero-row">
+        <span class="hero-row-label">Row 3 Overview</span>
+        <span class="hero-sub">3D Animation · VFX · Game Art · Motion Design · Concept Art</span>
+      </div>
+      <div class="hero-row">
+        <span class="hero-row-label">Row 4 CTAs</span>
+        <span class="hero-cta-primary">Explore Programs</span>
+        <span class="hero-cta-secondary">Book a Tour</span>
+      </div>
+      <div class="hero-row">
+        <span class="hero-row-label">Row 5 Urgency</span>
+        <span class="hero-urgency">February Intake Now Open · Apply before January 31</span>
+      </div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-muted);">Background: full-bleed real student artwork with dark gradient overlay. Award badge anchors the visual hierarchy before the school name.</p>
+  </div>
+
+  <!-- 2.4 Programme pages -->
+  <div class="subsection" id="s2-4">
+    <h3><span class="sub-num">2.4</span> Programme Pages — 11 Elements</h3>
+    <ul class="element-list">
+      <li><span class="el-num">1</span><div class="el-content"><span class="el-title">Award Badge</span><div class="el-desc">Rookies ranking badge anchoring trust at the top of the page</div></div></li>
+      <li><span class="el-num">2</span><div class="el-content"><span class="el-title">Programme Overview</span><div class="el-desc">What it is, what you learn, who it is for, tools used</div></div></li>
+      <li><span class="el-num">3</span><div class="el-content"><span class="el-title">Career Paths</span><div class="el-desc">Specific job titles graduates go into, with studio names</div></div></li>
+      <li><span class="el-num">4</span><div class="el-content"><span class="el-title">Curriculum — Term by Term</span><div class="el-desc">Module-by-module breakdown with practical components highlighted</div></div></li>
+      <li><span class="el-num">5</span><div class="el-content"><span class="el-title">Further Study Pathway</span><div class="el-desc">Degree pathways and progression from this programme</div></div></li>
+      <li><span class="el-num">6</span><div class="el-content"><span class="el-title">Named Faculty with Bios</span><div class="el-desc">Photo, name, industry background, years of experience</div></div></li>
+      <li><span class="el-num">7</span><div class="el-content"><span class="el-title">Alumni from This Programme</span><div class="el-desc">Graduate name, class year, current studio, role, one quote</div></div></li>
+      <li><span class="el-num">8</span><div class="el-content"><span class="el-title">Fees On Page</span><div class="el-desc">Full fee schedule, subsidy information, payment options</div></div></li>
+      <li><span class="el-num">9</span><div class="el-content"><span class="el-title">Programme-Specific Awards</span><div class="el-desc">Rookies rankings and industry awards tied to this discipline</div></div></li>
+      <li><span class="el-num">10</span><div class="el-content"><span class="el-title">Testimonials</span><div class="el-desc">Video or text testimonials from current students and alumni</div></div></li>
+      <li><span class="el-num">11</span><div class="el-content"><span class="el-title">Apply CTA</span><div class="el-desc">Prominent call-to-action with direct link to application form</div></div></li>
+    </ul>
+  </div>
+
+  <!-- 2.5 Social proof -->
+  <div class="subsection" id="s2-5">
+    <h3><span class="sub-num">2.5</span> Social Proof &amp; Credibility</h3>
+    <div class="callout info">
+      <span class="callout-icon">📊</span>
+      <div>
+        <strong>Primary stat:</strong> 89.1% of graduates employed in the creative industry within 6 months of graduation. Named studio partners include ILM, Ubisoft, and Riot Games. 13 named faculty with verified industry backgrounds. 80+ blog articles establish content authority.
+      </div>
+    </div>
+    <p>Social proof is distributed across three levels: global rankings (The Rookies), employment outcomes (89.1%), and name recognition (ILM, Ubisoft, Riot Games). Each programme page carries its own alumni strip and discipline-specific award badges, so the evidence is contextually relevant rather than generic.</p>
+  </div>
+
+  <!-- 2.6 S&W -->
+  <div class="subsection" id="s2-6">
+    <h3><span class="sub-num">2.6</span> Strengths &amp; Weaknesses</h3>
+    <div class="table-wrap">
+      <table class="sw-table">
+        <thead>
+          <tr><th style="width:120px;">Category</th><th>Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>Complete programme pages with all 11 elements, fully fleshed out</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>Sticky navigation with Apply Now always visible</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>Fees visible on each programme page — no guesswork for families</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>89.1% employment stat — highest-converting single piece of social proof on the site</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>80+ blog articles — strong SEO and content authority signal</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>Strong mobile experience with hamburger navigation</td></tr>
+          <tr><td class="weakness-cell">✗ WEAKNESS</td><td>No TVET or government accreditation section — not relevant to their market, but would be critical for Artfield</td></tr>
+          <tr><td class="weakness-cell">✗ WEAKNESS</td><td>Graduation Projects have no dedicated navigation section</td></tr>
+          <tr><td class="weakness-cell">✗ WEAKNESS</td><td>No per-programme FAQ accordion — common prospective-student questions not answered at programme level</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 3 — ARTFX
+============================================================ -->
+<section class="report-section" id="s3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title-block">
+      <span class="section-label">Section Three · Benchmark School 2</span>
+      <h2>ARTFX</h2>
+    </div>
+  </div>
+  <p style="color:var(--text-muted); font-size:0.9rem;">Source: <a href="https://artfx.school/en/" target="_blank">artfx.school/en</a> — French school founded 1999, ranked #2 VFX, #5 2D Animation, #6 3D Animation worldwide. Alumni credits include Avengers, Dune, Avatar, Deadpool, Stranger Things.</p>
+
+  <!-- 3.1 IA -->
+  <div class="subsection" id="s3-1">
+    <h3><span class="sub-num">3.1</span> Information Architecture</h3>
+    <div class="ia-tree">
+      <ul>
+        <li>
+          <span class="ia-root">HOME</span>
+          <ul>
+            <li>
+              <span class="ia-node">PROGRAMS</span>
+              <ul>
+                <li><span class="ia-leaf">Visual Effects — 5-year Master's</span></li>
+                <li><span class="ia-leaf">3D Animation — 5-year Master's</span></li>
+                <li><span class="ia-leaf">2D Animation — 5-year Master's</span></li>
+                <li><span class="ia-leaf">Video Game — 5-year Master's</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-node">SCHOOL / ABOUT</span>
+              <ul>
+                <li><span class="ia-leaf">History Timeline (1999–2026)</span></li>
+                <li><span class="ia-leaf">Values &amp; Ethics Charter</span></li>
+                <li><span class="ia-leaf">Teaching Methodology</span></li>
+                <li><span class="ia-leaf">50+ Named Team Members with Bios</span></li>
+                <li><span class="ia-leaf">Awards &amp; Rankings</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-node">CAMPUS</span>
+              <ul>
+                <li><span class="ia-leaf">Montpellier — studios, residence, directions</span></li>
+                <li><span class="ia-leaf">Paris Enghien — studios, residence, directions</span></li>
+                <li><span class="ia-leaf">Lille Plaine Images — studios, residence, directions</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-node">STUDENT WORK</span>
+              <ul>
+                <li><span class="ia-leaf">Graduation Projects at Festivals</span></li>
+                <li><span class="ia-leaf">Portfolio Gallery</span></li>
+                <li><span class="ia-leaf">Alumni Productions (Avengers · Dune · Avatar · Deadpool · Stranger Things)</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-node">ADMISSIONS</span>
+              <ul>
+                <li><span class="ia-leaf">How to Apply</span></li>
+                <li><span class="ia-leaf">Fees — 14,000 EUR/year</span></li>
+                <li><span class="ia-leaf">International Students</span></li>
+                <li><span class="ia-leaf">Artist Residency</span></li>
+              </ul>
+            </li>
+            <li><span class="ia-node">NEWS &amp; EVENTS</span></li>
+            <li><span class="ia-node">CONTACT</span> <span class="ia-leaf">(per campus)</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3.2 Nav -->
+  <div class="subsection" id="s3-2">
+    <h3><span class="sub-num">3.2</span> Navigation Bar</h3>
+    <div class="nav-display">
+      <span class="nav-logo">ARTFX</span>
+      <span class="nav-item">Programs</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">School</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Campus</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Student Work</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Admissions</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">News</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">FR / EN</span>
+      <span class="nav-cta">Apply →</span>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-muted);">8 navigation items · language toggle (FR/EN) · Apply CTA always visible · clean minimal style</p>
+  </div>
+
+  <!-- 3.3 Hero -->
+  <div class="subsection" id="s3-3">
+    <h3><span class="sub-num">3.3</span> Hero Section</h3>
+    <div class="hero-display">
+      <div class="hero-row">
+        <span class="hero-row-label">Row 1 Cards</span>
+        <span class="hero-sub">4 programme cards, each tagged with campus location</span>
+      </div>
+      <div class="hero-row">
+        <span class="hero-row-label">Row 2 Rankings</span>
+        <span class="hero-badge">#2 VFX</span>
+        <span class="hero-badge">#5 2D Animation</span>
+        <span class="hero-badge">#6 3D Animation</span>
+        <span class="hero-sub">&nbsp;— worldwide rankings strip</span>
+      </div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-muted);">Strong on trust signals and programme orientation, but no urgency/intake date and no clear headline. Hero leads with programme choice rather than a school positioning statement.</p>
+  </div>
+
+  <!-- 3.4 Programme pages -->
+  <div class="subsection" id="s3-4">
+    <h3><span class="sub-num">3.4</span> Programme Pages — 10 Elements</h3>
+    <ul class="element-list">
+      <li><span class="el-num">1</span><div class="el-content"><span class="el-title">Programme Name + Pitch</span><div class="el-desc">Strong positioning statement for the discipline</div></div></li>
+      <li><span class="el-num">2</span><div class="el-content"><span class="el-title">Overview</span><div class="el-desc">What it is, what you learn, tools, who it's for</div></div></li>
+      <li><span class="el-num">3</span><div class="el-content"><span class="el-title">Career Paths</span><div class="el-desc">Specific roles graduates move into in the industry</div></div></li>
+      <li><span class="el-num">4</span><div class="el-content"><span class="el-title">Curriculum — Year by Year</span><div class="el-desc">Module-by-module breakdown across all 5 years</div></div></li>
+      <li><span class="el-num">5</span><div class="el-content"><span class="el-title">Further Study + Degree Pathway</span><div class="el-desc">Master's level exit and international articulation</div></div></li>
+      <li><span class="el-num">6</span><div class="el-content"><span class="el-title">Named Faculty with Bios</span><div class="el-desc">Photo, name, discipline speciality, industry credits</div></div></li>
+      <li><span class="el-num">7</span><div class="el-content"><span class="el-title">Alumni Productions on Real Films</span><div class="el-desc">Avengers, Dune, Avatar, Deadpool, Stranger Things, Fallout</div></div></li>
+      <li><span class="el-num">8</span><div class="el-content"><span class="el-title">Fees On Page</span><div class="el-desc">14,000 EUR/year transparent, no need to contact school</div></div></li>
+      <li><span class="el-num">9</span><div class="el-content"><span class="el-title">Apply CTA</span><div class="el-desc">Direct application link</div></div></li>
+      <li><span class="el-num">10</span><div class="el-content"><span class="el-title">Testimonials</span><div class="el-desc">Student and alumni quotes with photo and programme context</div></div></li>
+    </ul>
+  </div>
+
+  <!-- 3.5 Social proof -->
+  <div class="subsection" id="s3-5">
+    <h3><span class="sub-num">3.5</span> Social Proof &amp; Credibility</h3>
+    <div class="callout info">
+      <span class="callout-icon">🎬</span>
+      <div>
+        <strong>Primary signal:</strong> Scrolling strip showing alumni credits on Avengers, Dune, Avatar, Deadpool, Stranger Things, and Fallout. +1,600 alumni. ~50% working abroad. ~50 studio partners. 86.5% student satisfaction. Multiple VES Awards wins.
+      </div>
+    </div>
+    <p>ARTFX's most powerful differentiator is the alumni film scroll — real films that every prospective student has seen. This converts because the connection between "study here → work on these films" is immediate and credible. The founding timeline from 1999 and the Ethics Charter are secondary trust layers that reinforce institution seriousness.</p>
+  </div>
+
+  <!-- 3.6 S&W -->
+  <div class="subsection" id="s3-6">
+    <h3><span class="sub-num">3.6</span> Strengths &amp; Weaknesses</h3>
+    <div class="table-wrap">
+      <table class="sw-table">
+        <thead>
+          <tr><th style="width:120px;">Category</th><th>Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>Alumni film scroll is world-class social proof — Avengers, Dune, Avatar in a scrolling strip</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>Founding timeline from 1999 — institutional longevity and credibility</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>Ethics Charter — unique signal of institutional values, rare in creative education</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>50+ named staff with bios — most detailed faculty directory of any benchmark school</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>Fees transparent on site — 14,000 EUR/year stated clearly</td></tr>
+          <tr><td class="strength-cell">✓ STRENGTH</td><td>Individual campus pages with studios, residence, and directions</td></tr>
+          <tr><td class="weakness-cell">✗ WEAKNESS</td><td>No Events section in navigation — open days and workshops hard to find</td></tr>
+          <tr><td class="weakness-cell">✗ WEAKNESS</td><td>No per-programme FAQ — common questions not answered at programme level</td></tr>
+          <tr><td class="weakness-cell">✗ WEAKNESS</td><td>Hero shows no urgency or intake date — no reason to act now</td></tr>
+          <tr><td class="weakness-cell">✗ WEAKNESS</td><td>No employment stat stated as a number — alumni film credits are powerful but not quantified</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 4 — ARTFIELD CURRENT STATE
+============================================================ -->
+<section class="report-section" id="s4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title-block">
+      <span class="section-label">Section Four</span>
+      <h2>Artfield Current State Audit</h2>
+    </div>
+  </div>
+  <div class="callout warning">
+    <span class="callout-icon">⚠️</span>
+    <div>The current Artfield website has structural problems that suppress both conversion and trust. This section documents every gap identified in the audit. The issues are numbered for reference in Section 7 (Implementation Priority Order).</div>
+  </div>
+
+  <!-- 4.1 IA -->
+  <div class="subsection" id="s4-1">
+    <h3><span class="sub-num">4.1</span> Current Information Architecture</h3>
+    <p>The current site lacks a coherent hierarchy. Navigation items appear without logical grouping, and significant content exists at URLs that are not reachable from any navigation menu. The IA below shows only what is reachable from the main navigation — orphaned pages are documented in section 4.6.</p>
+    <div class="ia-tree">
+      <ul>
+        <li>
+          <span class="ia-root">HOME</span>
+          <ul>
+            <li><span class="ia-node">ABOUT US</span></li>
+            <li>
+              <span class="ia-node">COURSES</span>
+              <ul>
+                <li><span class="ia-leaf" style="color:#c62828;">⚠ Shows only intro paragraph — no programme listings</span></li>
+              </ul>
+            </li>
+            <li><span class="ia-node">STUDENT WORK</span></li>
+            <li><span class="ia-node">BLOG</span></li>
+            <li><span class="ia-node">CONTACT</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <p style="font-size:0.85rem; color: var(--red-text);">Missing from navigation: Admissions, Campus, Events, Alumni, Apply Today, FAQs, Awards. 9 additional pages exist but are orphaned — unreachable from navigation.</p>
+  </div>
+
+  <!-- 4.2 Nav -->
+  <div class="subsection" id="s4-2">
+    <h3><span class="sub-num">4.2</span> Current Navigation Bar Analysis</h3>
+    <div class="nav-display">
+      <span class="nav-logo">Artfield</span>
+      <span class="nav-item">About Us</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Courses</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Student Work</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Blog</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Contact</span>
+    </div>
+    <p style="font-size:0.85rem;color:var(--red-text);">5 items only · no Apply CTA · no Admissions · not sticky · no mobile optimisation confirmed</p>
+    <p>The current navigation provides no path to applying. A prospective student must already know to contact the school or find the apply page independently — it is not surfaced anywhere in the navigation.</p>
+  </div>
+
+  <!-- 4.3 Hero -->
+  <div class="subsection" id="s4-3">
+    <h3><span class="sub-num">4.3</span> Hero Section — Current State</h3>
+    <div class="callout warning">
+      <span class="callout-icon">⚠️</span>
+      <div><strong>No hero section exists.</strong> The current homepage shows recent blog post titles immediately below the navigation bar. There is no visual introduction to the school, no headline, no programme overview, no CTAs, no intake date, and no trust signal in the hero position. A prospective student sees news items rather than a reason to explore the site.</div>
+    </div>
+  </div>
+
+  <!-- 4.4 Programme pages -->
+  <div class="subsection" id="s4-4">
+    <h3><span class="sub-num">4.4</span> Programme Pages — Current State</h3>
+    <div class="callout warning">
+      <span class="callout-icon">⚠️</span>
+      <div><strong>1 of 12 required elements present.</strong> Current programme pages contain only a description paragraph. Missing: curriculum, career paths, fees, faculty, alumni outcomes, entry requirements, accreditation, FAQ, and Apply CTA. Both benchmark schools provide 10–11 structured elements per programme page.</div>
+    </div>
+    <p>Benchmark comparison: 3dsense = 11 elements · ARTFX = 10 elements · <strong>Artfield current = 1 element</strong>. This gap alone explains why conversion rates from programme page visits to applications would be near zero.</p>
+  </div>
+
+  <!-- 4.5 Social proof -->
+  <div class="subsection" id="s4-5">
+    <h3><span class="sub-num">4.5</span> Social Proof — Current State</h3>
+    <p>No employment statistics. No named employer logos. No named faculty. No TVET or accreditation mention on the site despite holding NCE, DIT, and UBTEB credentials. No alumni testimonials with employer context. No studio partners listed. The school holds the Young Silverback Award but it is not surfaced on the homepage or in the navigation.</p>
+  </div>
+
+  <!-- 4.6 Issues -->
+  <div class="subsection" id="s4-6">
+    <h3><span class="sub-num">4.6</span> Issues Identified</h3>
+    <ul class="issues-list">
+      <li>
+        <span class="issue-num">1</span>
+        <div>
+          <div class="issue-title">9 Orphaned Pages Not in Navigation</div>
+          <div class="issue-detail">/apply-today/ · /faqs/ · /awards/ · /women-in-design/ · /adventure-academy/ · /experience-profile/ · /get-our-interns/ · /black-november/ · /black-november-offers/</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">2</span>
+        <div>
+          <div class="issue-title">12 Duplicate Pages — Same Programme at Multiple URLs</div>
+          <div class="issue-detail">audio-production (×2) · branding-and-packaging (×2) · photoshop vs adobe-photoshop · cinematography vs cinematography-for-2d-animation · 3d-animation + animation + 3d-animation-motion-graphics (×3) · motion-graphics + motion-graphics-with-after-effects + motion-graphics-and-broadcast-design (×3) · student-work + all-student-work + student-work-1 (×3)</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">3</span>
+        <div>
+          <div class="issue-title">Courses Page — Broken, No Programme Listings</div>
+          <div class="issue-detail">The Courses page shows only an introductory paragraph. No programme cards, no links to programme pages, no categories.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">4</span>
+        <div>
+          <div class="issue-title">No Admissions Section in Navigation</div>
+          <div class="issue-detail">How to Apply, Fees, Intake Dates, Entry Requirements, and FAQs are all missing from navigation. The apply-today page exists but is orphaned.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">5</span>
+        <div>
+          <div class="issue-title">No Campus Page</div>
+          <div class="issue-detail">No page showing facilities, studios, student life, directions, or how to visit. Both benchmark schools have detailed campus sections.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">6</span>
+        <div>
+          <div class="issue-title">No Events Section</div>
+          <div class="issue-detail">No Open Days, no Academic Calendar, no Workshops, no Exhibitions listed anywhere in navigation.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">7</span>
+        <div>
+          <div class="issue-title">No Hero Section — Homepage Shows Blog Post Titles</div>
+          <div class="issue-detail">The homepage has no visual introduction, no school positioning statement, no CTAs, and no programme overview in the hero position.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">8</span>
+        <div>
+          <div class="issue-title">No Intake Dates Visible Anywhere on Site</div>
+          <div class="issue-detail">When the next intake opens is not stated on the homepage, in navigation, or on any programme page.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">9</span>
+        <div>
+          <div class="issue-title">No Fees Anywhere on Site</div>
+          <div class="issue-detail">Tuition costs are not stated on any page. Both benchmark schools show fees on each programme page. This forces prospective students to contact the school before they can make a decision.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">10</span>
+        <div>
+          <div class="issue-title">No Named Faculty Anywhere</div>
+          <div class="issue-detail">No staff directory, no lecturer bios, no faculty photos. 3dsense names 13 faculty; ARTFX names 50+.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">11</span>
+        <div>
+          <div class="issue-title">No TVET/Accreditation Section Despite Holding NCE, DIT and UBTEB Credentials</div>
+          <div class="issue-detail">TVET accreditation is Artfield's most powerful trust signal for the East African market. It is not mentioned on the website. NCE, DIT, and UBTEB credentials and TVET Act 2025 approval should be front and centre.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">12</span>
+        <div>
+          <div class="issue-title">Apply Today Page Exists but Is Not in Navigation</div>
+          <div class="issue-detail">/apply-today/ is a live page but is orphaned — no navigation item links to it.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">13</span>
+        <div>
+          <div class="issue-title">FAQs Page Exists but Is Not in Navigation</div>
+          <div class="issue-detail">/faqs/ is a live page but is orphaned. It should appear under the Admissions dropdown.</div>
+        </div>
+      </li>
+      <li>
+        <span class="issue-num">14</span>
+        <div>
+          <div class="issue-title">Programme Pages Contain Only a Description Paragraph</div>
+          <div class="issue-detail">No curriculum, no career paths, no fees, no faculty, no alumni outcomes, no entry requirements, no accreditation, no FAQ, no Apply CTA. Both benchmark schools provide 10–11 structured elements.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 5 — COMPARATIVE ANALYSIS TABLE
+============================================================ -->
+<section class="report-section" id="s5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title-block">
+      <span class="section-label">Section Five</span>
+      <h2>Comparative Analysis Table</h2>
+    </div>
+  </div>
+  <p>Green = present and well-implemented · Amber = partial or incomplete · Red = missing</p>
+
+  <div class="table-wrap">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th style="min-width:200px;">Feature</th>
+          <th style="min-width:140px;">3dsense</th>
+          <th style="min-width:140px;">ARTFX</th>
+          <th style="min-width:160px;">Artfield Current</th>
+          <th style="min-width:160px;">Artfield Recommended</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cell-feature">Navigation items (count)</td>
+          <td class="cell-green">9 items</td>
+          <td class="cell-green">8 items</td>
+          <td class="cell-red">5 items</td>
+          <td class="cell-green">8 items + dropdowns</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Apply CTA in header</td>
+          <td class="cell-green">✓ Always visible</td>
+          <td class="cell-green">✓ Always visible</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">✓ Teal, always visible</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Admissions as top-level section</td>
+          <td class="cell-green">✓ Full dropdown</td>
+          <td class="cell-green">✓ Full dropdown</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">✓ 5-item dropdown</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Campus as top-level section</td>
+          <td class="cell-green">✓ Full page</td>
+          <td class="cell-green">✓ 3 campus pages</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">✓ 5-item dropdown</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Orphaned pages</td>
+          <td class="cell-green">None</td>
+          <td class="cell-green">None</td>
+          <td class="cell-red">9 orphaned pages</td>
+          <td class="cell-green">0 — all integrated</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Duplicate pages</td>
+          <td class="cell-green">None</td>
+          <td class="cell-green">None</td>
+          <td class="cell-red">12 duplicates</td>
+          <td class="cell-green">0 — merged/redirected</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Hero trust signal</td>
+          <td class="cell-green">Rookies rank badge</td>
+          <td class="cell-green">World rankings strip</td>
+          <td class="cell-red">None — blog titles</td>
+          <td class="cell-green">NCE · DIT · UBTEB badges</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Hero urgency (intake date)</td>
+          <td class="cell-green">✓ Intake date strip</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">✓ May Intake strip</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Employer / studio strip</td>
+          <td class="cell-green">ILM · Ubisoft · Riot</td>
+          <td class="cell-green">Avengers film scroll</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">NBS TV · StarTimes · Vision Group · Next Media</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Programme page elements (count)</td>
+          <td class="cell-green">11 elements</td>
+          <td class="cell-green">10 elements</td>
+          <td class="cell-red">1 element</td>
+          <td class="cell-green">12 elements (best-in-class)</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Fees shown on site</td>
+          <td class="cell-green">✓ Per programme</td>
+          <td class="cell-green">✓ 14,000 EUR/yr</td>
+          <td class="cell-red">✗ Nowhere</td>
+          <td class="cell-green">✓ Per programme page</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Named faculty</td>
+          <td class="cell-green">13 named staff</td>
+          <td class="cell-green">50+ named staff</td>
+          <td class="cell-red">✗ None</td>
+          <td class="cell-green">✓ Full directory with bios</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Accreditation / TVET page</td>
+          <td class="cell-red">✗ Not applicable</td>
+          <td class="cell-red">✗ Not applicable</td>
+          <td class="cell-red">✗ Missing despite credentials</td>
+          <td class="cell-green">✓ Full TVET page + per-programme badge</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Per-programme FAQ</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">✓ Unique — 5–7 Qs per programme</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Graduation projects section</td>
+          <td class="cell-amber">Gallery only, not in nav</td>
+          <td class="cell-green">✓ Dedicated nav section</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">✓ Under Programmes dropdown</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Events section</td>
+          <td class="cell-green">✓ 4 event types</td>
+          <td class="cell-red">✗ Not in nav</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">✓ Open Days, Calendar, Workshops</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Blog / content volume</td>
+          <td class="cell-green">80+ articles</td>
+          <td class="cell-amber">News &amp; Events</td>
+          <td class="cell-amber">Blog exists, volume unknown</td>
+          <td class="cell-green">Dedicated + SEO strategy</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Regional awards</td>
+          <td class="cell-green">The Rookies Top Schools</td>
+          <td class="cell-green">VES Awards (multiple)</td>
+          <td class="cell-red">Young Silverback — not on site</td>
+          <td class="cell-green">Young Silverback — homepage + about</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Employment statistics shown</td>
+          <td class="cell-green">89.1% in 6 months</td>
+          <td class="cell-red">✗ Not stated as a number</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">✓ To be published once tracked</td>
+        </tr>
+        <tr>
+          <td class="cell-feature">Student satisfaction stat</td>
+          <td class="cell-amber">Not stated explicitly</td>
+          <td class="cell-green">86.5% satisfaction</td>
+          <td class="cell-red">✗ Missing</td>
+          <td class="cell-green">✓ To be published once collected</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 6 — RECOMMENDED ARCHITECTURE
+============================================================ -->
+<section class="report-section" id="s6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title-block">
+      <span class="section-label">Section Six</span>
+      <h2>Recommended Architecture for Artfield</h2>
+    </div>
+  </div>
+  <p>The recommended architecture is designed to exceed both benchmark schools on every measurable dimension while applying competitive advantages that are unique to Artfield's East African market position. TVET accreditation, local employer recognition, and intake dates aligned to the Ugandan school calendar are leveraged as primary trust signals that neither 3dsense nor ARTFX can replicate.</p>
+
+  <!-- 6.1 Nav -->
+  <div class="subsection" id="s6-1">
+    <h3><span class="sub-num">6.1</span> Navigation Bar</h3>
+
+    <div class="nav-display">
+      <span class="nav-logo">Artfield</span>
+      <span class="nav-item">Programmes ▾</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Admissions ▾</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">About ▾</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Campus ▾</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Alumni</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Events</span>
+      <span class="nav-separator">·</span>
+      <span class="nav-item">Blog</span>
+      <span class="nav-cta">Apply Now →</span>
+    </div>
+
+    <p style="font-size:0.85rem;color:var(--text-muted);">Behaviour: sticky on scroll · Apply Now always teal #00a89e · mobile hamburger with Apply Now full-width at bottom</p>
+
+    <h4>Dropdown Menus</h4>
+    <div class="dropdown-grid">
+      <div class="dropdown-card">
+        <h4>Programmes ▾</h4>
+        <ul>
+          <li>Diploma Programmes</li>
+          <li>Certificate Programmes</li>
+          <li>Short Courses</li>
+          <li>Graduation Projects</li>
+        </ul>
+      </div>
+      <div class="dropdown-card">
+        <h4>Admissions ▾</h4>
+        <ul>
+          <li>How to Apply</li>
+          <li>Fees &amp; Tuition</li>
+          <li>Intake Dates</li>
+          <li>Entry Requirements</li>
+          <li>FAQs</li>
+        </ul>
+      </div>
+      <div class="dropdown-card">
+        <h4>About ▾</h4>
+        <ul>
+          <li>Our Story</li>
+          <li>TVET &amp; Accreditation</li>
+          <li>Our Lecturers</li>
+          <li>Leadership &amp; Governance</li>
+          <li>Industry Partners</li>
+        </ul>
+      </div>
+      <div class="dropdown-card">
+        <h4>Campus ▾</h4>
+        <ul>
+          <li>Facilities &amp; Studios</li>
+          <li>Student Life</li>
+          <li>Women in Design</li>
+          <li>Adventure Academy</li>
+          <li>Visit Us / Book a Tour</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6.2 IA -->
+  <div class="subsection" id="s6-2">
+    <h3><span class="sub-num">6.2</span> Recommended Information Architecture</h3>
+
+    <div class="ia-recommended">
+      <ul>
+        <li>
+          <span class="ia-rec-root">HOME</span>
+          <ul>
+            <li>
+              <span class="ia-rec-line">├──</span><span class="ia-rec-l1">PROGRAMMES</span>
+              <ul>
+                <li>
+                  <span class="ia-rec-line">├──</span><span class="ia-rec-l2">Diploma Programmes</span>
+                  <span class="ia-rec-note">(5 programmes, each a full 12-element page)</span>
+                  <ul>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Visual Communication</span></li>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Interior Design</span></li>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">3D Animation &amp; Digital Media Design</span></li>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Graphic Design</span></li>
+                    <li><span class="ia-rec-line">└──</span><span class="ia-rec-l3">Architectural Visualisation</span></li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="ia-rec-line">├──</span><span class="ia-rec-l2">Certificate Programmes</span>
+                  <span class="ia-rec-note">(8 programmes, each a full 12-element page)</span>
+                  <ul>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Interior Design Certificate</span></li>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Landscaping</span></li>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Scriptwriting</span></li>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Motion Graphics &amp; Broadcast Design</span></li>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Audio Production</span></li>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Multimedia &amp; Interactive Design</span></li>
+                    <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Branding &amp; Packaging Design</span></li>
+                    <li><span class="ia-rec-line">└──</span><span class="ia-rec-l3">Product Design &amp; Innovation</span></li>
+                  </ul>
+                </li>
+                <li>
+                  <span class="ia-rec-line">├──</span><span class="ia-rec-l2">Short Courses</span>
+                  <span class="ia-rec-note">(17 courses, grouped by discipline)</span>
+                </li>
+                <li>
+                  <span class="ia-rec-line">└──</span><span class="ia-rec-l2">Graduation Projects</span>
+                  <span class="ia-rec-note">(inspired by ARTFX)</span>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-rec-line">├──</span><span class="ia-rec-l1">ADMISSIONS</span>
+              <ul>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">How to Apply</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Fees &amp; Tuition</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Intake Dates &amp; Deadlines</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Entry Requirements</span></li>
+                <li><span class="ia-rec-line">└──</span><span class="ia-rec-l3">FAQs</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-rec-line">├──</span><span class="ia-rec-l1">ABOUT</span>
+              <ul>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Our Story (founding timeline)</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">TVET &amp; Accreditation — NCE, DIT, UBTEB, TVET Act 2025</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Our Lecturers (named, with photos and bios)</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Leadership &amp; Governance</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Industry Partners</span></li>
+                <li><span class="ia-rec-line">└──</span><span class="ia-rec-l3">Awards &amp; Recognition (incl. Young Silverback)</span></li>
+              </ul>
+            </li>
+            <li>
+              <span class="ia-rec-line">├──</span><span class="ia-rec-l1">CAMPUS</span>
+              <ul>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Facilities &amp; Studios</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Student Life &amp; Clubs</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Women in Design</span></li>
+                <li><span class="ia-rec-line">├──</span><span class="ia-rec-l3">Adventure Academy</span></li>
+                <li><span class="ia-rec-line">└──</span><span class="ia-rec-l3">Visit Us / Book a Tour</span></li>
+              </ul>
+            </li>
+            <li><span class="ia-rec-line">├──</span><span class="ia-rec-l1">ALUMNI</span> <span class="ia-rec-note">(named graduates · employer logos · success stories · alumni community CTA)</span></li>
+            <li><span class="ia-rec-line">├──</span><span class="ia-rec-l1">EVENTS</span> <span class="ia-rec-note">(Open Days · Academic Calendar · Workshops · Exhibitions)</span></li>
+            <li><span class="ia-rec-line">├──</span><span class="ia-rec-l1">BLOG</span></li>
+            <li><span class="ia-rec-line">└──</span><span class="ia-rec-l1">CONTACT</span> <span class="ia-rec-note">(form · map · phone · hours · Get Our Interns for employers)</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6.3 Hero -->
+  <div class="subsection" id="s6-3">
+    <h3><span class="sub-num">6.3</span> Hero Section Flow</h3>
+    <div class="hero-display">
+      <div class="hero-row">
+        <span class="hero-row-label">Row 1 Trust</span>
+        <span class="hero-badge">NCE Accredited</span>
+        <span class="hero-badge">DIT Approved</span>
+        <span class="hero-badge">UBTEB</span>
+        <span class="hero-badge">TVET Act 2025</span>
+      </div>
+      <div class="hero-row">
+        <span class="hero-row-label">Row 2 Headline</span>
+        <span class="hero-heading">Uganda's Leading Creative Design Institution</span>
+      </div>
+      <div class="hero-row">
+        <span class="hero-row-label">Row 3 Subhead</span>
+        <span class="hero-sub">Practical, industry-focused training in design, animation, architecture, interior design and more. Kampala, Uganda.</span>
+      </div>
+      <div class="hero-row">
+        <span class="hero-row-label">Row 4 CTAs</span>
+        <span class="hero-cta-primary">Explore Programmes</span>
+        <span class="hero-cta-secondary">Apply Now →</span>
+      </div>
+      <div class="hero-row">
+        <span class="hero-row-label">Row 5 Urgency</span>
+        <span class="hero-urgency">May Intake Now Open · Apply before August 31</span>
+      </div>
+    </div>
+
+    <p style="font-size:0.85rem;color:var(--text-muted);">Background: full-bleed real student work with dark gradient overlay</p>
+
+    <h4>Below-Hero Homepage Sections — In Order</h4>
+    <ol class="flow-list">
+      <li>Programme cards — 6 cards with discipline icon, name, pitch, and arrow link</li>
+      <li>Credibility strip — NCE · DIT · UBTEB logos + TVET Act 2025 Approved statement</li>
+      <li>Graduate employer scroll — Next Media · NBS TV · StarTimes · Vision Group · DTB Bank · Selcuoth Interiors · Tribl Visual · Aken Animations · Krack Productions</li>
+      <li>Stats bar — Year Founded · Programmes Offered · Graduates · Industry Partners</li>
+      <li>Graduation project highlights — 3–4 featured student works with programme tag</li>
+      <li>Testimonials — rotating, tied to specific programme, with employer context</li>
+      <li>Why Artfield — 4 pillars: Practical Training · TVET Accredited · Industry Connections · Creative Community</li>
+      <li>Upcoming events — next Open Day, workshops, academic calendar</li>
+      <li>Latest blog posts</li>
+      <li>Apply CTA band — full-width teal, intake date, Apply Today button</li>
+      <li>Footer — NCE · DIT · UBTEB logos on every page</li>
+    </ol>
+  </div>
+
+  <!-- 6.4 Programme pages -->
+  <div class="subsection" id="s6-4">
+    <h3><span class="sub-num">6.4</span> Programme Page Flow — 12 Elements</h3>
+    <div class="callout success">
+      <span class="callout-icon">✓</span>
+      <div>12 elements beats both benchmarks: 3dsense = 11, ARTFX = 10. Elements 10 and 11 are unique to Artfield — neither benchmark school includes a per-programme accreditation block or a per-programme FAQ accordion.</div>
+    </div>
+    <ul class="element-list">
+      <li>
+        <span class="el-num">1</span>
+        <div class="el-content">
+          <span class="el-title">Hero — Programme Introduction</span>
+          <div class="el-desc">Programme name, pitch, duration, intake date, Apply CTA, student work background image</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num">2</span>
+        <div class="el-content">
+          <span class="el-title">Overview</span>
+          <div class="el-desc">What it is, what you learn, tools and software used, who it is for — 3–4 paragraphs</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num">3</span>
+        <div class="el-content">
+          <span class="el-title">Career Paths</span>
+          <div class="el-desc">5–6 specific job titles with brief descriptions of what each role involves</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num">4</span>
+        <div class="el-content">
+          <span class="el-title">Curriculum — Term by Term</span>
+          <div class="el-desc">Module-by-module breakdown with practical components, assignments, and industry briefs highlighted per term</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num">5</span>
+        <div class="el-content">
+          <span class="el-title">Practical Training</span>
+          <div class="el-desc">Real projects, studio facilities, industry brief partnerships, hands-on methodology statement</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num">6</span>
+        <div class="el-content">
+          <span class="el-title">Who Teaches It — Named Lecturer(s)</span>
+          <div class="el-desc">Photo, name, title, industry background, years of experience teaching this discipline</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num">7</span>
+        <div class="el-content">
+          <span class="el-title">Entry Requirements</span>
+          <div class="el-desc">Academic qualifications, required documents, application fee (UGX 100,000)</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num">8</span>
+        <div class="el-content">
+          <span class="el-title">Fees</span>
+          <div class="el-desc">Tuition stated or link to Admissions/Fees page, payment options, scholarships note</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num">9</span>
+        <div class="el-content">
+          <span class="el-title">Alumni from This Programme</span>
+          <div class="el-desc">Photo, name, class year, current role, employer, one quote — graduate-specific, not generic</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num unique">10</span>
+        <div class="el-content">
+          <span class="el-title">Accreditation — NCE, DIT, UBTEB<span class="el-unique-tag">Unique to Artfield</span></span>
+          <div class="el-desc">NCE, DIT, UBTEB logos with a one-sentence TVET statement — neither benchmark school can include this element. Primary trust signal for Ugandan families.</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num unique">11</span>
+        <div class="el-content">
+          <span class="el-title">Programme-Specific FAQ Accordion<span class="el-unique-tag">Unique to Artfield</span></span>
+          <div class="el-desc">5–7 questions specific to this programme: duration, tools, career questions, fees, intake dates. Neither benchmark school includes this element.</div>
+        </div>
+      </li>
+      <li>
+        <span class="el-num">12</span>
+        <div class="el-content">
+          <span class="el-title">Apply CTA Band</span>
+          <div class="el-desc">Full-width teal band: "Ready to start?" · Apply Today button · Book an Advising Call button · Next intake date stated</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 6.5 Social proof -->
+  <div class="subsection" id="s6-5">
+    <h3><span class="sub-num">6.5</span> Social Proof &amp; Credibility Architecture</h3>
+
+    <h4>Where Social Proof Appears on the Site</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Location</th><th>Social Proof Elements</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Homepage hero</td><td>Trust badges: NCE · DIT · UBTEB Accredited · TVET Act 2025 Approved</td></tr>
+          <tr><td>Homepage section 3</td><td>Graduate employer scroll: NBS TV, Next Media, StarTimes, Vision Group, DTB Bank, Selcuoth Interiors, Tribl Visual, Aken Animations, Krack Productions</td></tr>
+          <tr><td>Homepage section 4</td><td>Stats bar: Year Founded · Programmes · Graduates · Industry Partners</td></tr>
+          <tr><td>Homepage section 5</td><td>Graduation project highlights with programme tags</td></tr>
+          <tr><td>Homepage section 6</td><td>Testimonials tied to specific programmes, with employer context</td></tr>
+          <tr><td>Every programme page</td><td>Alumni from that programme (element 9) · Accreditation badge (element 10)</td></tr>
+          <tr><td>About → TVET page</td><td>Full accreditation explanation, what NCE/DIT/UBTEB each is, what TVET means for the student, link to TVET Act 2025</td></tr>
+          <tr><td>Alumni page</td><td>Named graduates with photos, employer logos, graduate stories, alumni community CTA</td></tr>
+          <tr><td>Footer (every page)</td><td>NCE · DIT · UBTEB logos — persistent trust signal sitewide</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="advantage-box">
+      <h4>East Africa Competitive Advantages — Unique to Artfield</h4>
+      <ul class="advantage-list">
+        <li>
+          <span class="adv-icon">1</span>
+          <div><strong>TVET recognition front and centre</strong> — the primary trust signal for Ugandan and East African families. Neither 3dsense (Singapore) nor ARTFX (France) can replicate this in the East African market.</div>
+        </li>
+        <li>
+          <span class="adv-icon">2</span>
+          <div><strong>Local employer names carry more weight</strong> — NBS TV, Next Media, StarTimes, Vision Group, and DTB Bank mean more to a Ugandan family than ILM or Pixar. Build the employer scroll with names the target audience recognises.</div>
+        </li>
+        <li>
+          <span class="adv-icon">3</span>
+          <div><strong>Young Silverback Awards</strong> — an East African award that positions Artfield in its actual competitive market. Use it the same way 3dsense uses The Rookies — lead with it prominently on the homepage and About page.</div>
+        </li>
+        <li>
+          <span class="adv-icon">4</span>
+          <div><strong>Ugandan creative economy context</strong> — Selcuoth Interiors, Tribl Visual, Aken Animations, and Krack Productions are graduate-founded businesses. These are more powerful proof of outcomes than studio name-drops for the target market.</div>
+        </li>
+        <li>
+          <span class="adv-icon">5</span>
+          <div><strong>Intake dates aligned to the Ugandan school calendar</strong> — January, May, September intakes stated clearly on the homepage hero and every programme page. This addresses a question every prospective student has and creates urgency that the benchmarks mostly lack.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 7 — IMPLEMENTATION PRIORITY
+============================================================ -->
+<section class="report-section" id="s7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div class="section-title-block">
+      <span class="section-label">Section Seven</span>
+      <h2>Implementation Priority Order</h2>
+    </div>
+  </div>
+  <p>Items are ordered by impact on conversion and trust, not by technical difficulty. Items 1–6 fix critical missing components that directly block prospective students from applying. Items 7–14 build competitive advantage and long-term authority.</p>
+
+  <div class="table-wrap">
+    <table class="priority-table">
+      <thead>
+        <tr>
+          <th style="width:60px;text-align:center;">#</th>
+          <th>Work Area</th>
+          <th>Source / Inspiration</th>
+          <th style="width:100px;">Effort</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Fix the hero section</strong> — TVET accreditation badges, full-bleed student work visual, intake date urgency strip, dual CTAs (Explore Programmes + Apply Now)</td>
+          <td>Both benchmarks</td>
+          <td><span class="effort-medium">Medium</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Add Apply Now to the navigation header permanently</strong> — teal button, sticky, always visible on all pages</td>
+          <td>Both benchmarks</td>
+          <td><span class="effort-low">Low</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Build the Admissions section</strong> — How to Apply, Fees &amp; Tuition, Intake Dates, Entry Requirements, FAQs. Move existing /apply-today/ and /faqs/ pages into this section.</td>
+          <td>Both benchmarks</td>
+          <td><span class="effort-medium">Medium</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Flesh out every programme page</strong> — all 12 elements per page, for all 13 diploma and certificate programmes. This is the highest-impact change on the site.</td>
+          <td>Both benchmarks</td>
+          <td><span class="effort-high">High</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Merge and redirect 12 duplicate pages</strong> — consolidate to one canonical URL per programme, 301 redirect duplicates. Fixes SEO and content fragmentation simultaneously.</td>
+          <td>Artfield audit</td>
+          <td><span class="effort-low">Low</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Move 9 orphaned pages into navigation</strong> — /awards/, /women-in-design/, /adventure-academy/ into Campus dropdown; /experience-profile/, /get-our-interns/ into Alumni or Contact; /black-november/ and /black-november-offers/ archived or redirected.</td>
+          <td>Artfield audit</td>
+          <td><span class="effort-low">Low</span></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Build the alumni employer scroll on the homepage</strong> — scrolling logo strip of graduate employers: Next Media, NBS TV, StarTimes, Vision Group, DTB Bank, Selcuoth Interiors, Tribl Visual, Aken Animations, Krack Productions</td>
+          <td>ARTFX</td>
+          <td><span class="effort-medium">Medium</span></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>Build the Campus page</strong> — real studio photos, facilities descriptions, student life section, Women in Design and Adventure Academy pages, Book a Tour CTA</td>
+          <td>3dsense</td>
+          <td><span class="effort-medium">Medium</span></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><strong>Add named Lecturers under About</strong> — photo, name, discipline, industry background, years at Artfield. Even starting with 5–6 staff creates more trust than zero.</td>
+          <td>Both benchmarks</td>
+          <td><span class="effort-medium">Medium</span></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><strong>Build Graduation Projects section</strong> — showcase annual student graduation work, archived by year, tagged by programme. Place under Programmes dropdown.</td>
+          <td>ARTFX</td>
+          <td><span class="effort-medium">Medium</span></td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td><strong>Add founding timeline under Our Story</strong> — visual timeline of Artfield's history from founding to present. Establishes institutional longevity and credibility.</td>
+          <td>ARTFX</td>
+          <td><span class="effort-low">Low</span></td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td><strong>Build the Events section</strong> — Open Day dates, Academic Calendar, Workshops, Exhibitions. Ensures prospective students always know when the next event is.</td>
+          <td>3dsense</td>
+          <td><span class="effort-low">Low</span></td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td><strong>Expand the blog with SEO-focused articles</strong> — target terms like "design school Kampala", "TVET design courses Uganda", "graphic design career Uganda". Aim for 40+ articles within 12 months.</td>
+          <td>3dsense (80+ articles)</td>
+          <td><span class="effort-ongoing">Ongoing</span></td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td><strong>Publish graduate employment tracking once data is collected</strong> — a headline employment stat (like 3dsense's 89.1%) is the single most converting element on a creative school site. Begin tracking now; publish when reliable.</td>
+          <td>3dsense</td>
+          <td><span class="effort-ongoing">Ongoing</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout success" style="margin-top:32px;">
+    <span class="callout-icon">🎯</span>
+    <div>
+      <strong>Quick wins (Items 1–3 and 5–6)</strong> require no new content — they are structural and can be completed in a single sprint. Items 1–3 and 5–6 alone will close the most critical gaps between Artfield's current site and both benchmark schools. Item 4 (programme pages) is the most work but delivers the highest conversion impact.
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<div class="report-footer">
+  <div>
+    <span class="report-footer-brand">Artfield Institute of Design</span> · Website Architecture Report · December 2026
+  </div>
+  <div>
+    Confidential — Internal Strategic Document
+  </div>
+</div>
+
+</body>
+</html>
